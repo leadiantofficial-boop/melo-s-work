@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POINTMOX — Brand Identity & Web Design for Lawyers</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; color: #111; overflow-x: hidden; }
+
+    header { text-align: center; padding: 80px 8%; background: #ffffff; color: #111; }
+    header h1 { font-size: 3rem; font-weight: 700; color: #111; }
+    header p { margin-top: 10px; font-size: 1.1rem; color: #555; }
+    .btns { margin-top: 25px; }
+    .btns a { display: inline-block; margin: 10px; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 500; background: #111; color: #fff; transition: background 0.3s; }
+    .btns a:hover { background: #e50914; color: #fff; }
+
+    section { padding: 100px 8%; position: relative; opacity: 0; transform: translateY(40px); transition: all 0.8s ease; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    .about { background: #000000; color: #f3f3f3; }
+    .services { background: #ffffff; color: #000000; }
+    .work { background: #000000; color: #ffffff; }
+    .turnaround { background: #111111; color: #fff; }
+    .contact { background: #ffffff; color: #111; }
+
+    h2 { font-size: 2.4rem; margin-bottom: 20px; text-align: center; }
+    p { max-width: 700px; margin: 0 auto 20px; font-size: 1rem; line-height: 1.6; text-align: center; }
+
+    .about img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 25px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: transform 0.5s ease; }
+    .about img:hover { transform: scale(1.05); }
+
+    .work-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+    .work-gallery img { width: 100%; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 20px rgba(0,0,0,0.08); transition: transform 0.4s; }
+    .work-gallery img:hover { transform: translateY(-6px); }
+
+    .turnaround img { width: 100%; max-width: 600px; display: block; margin: 40px auto; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+
+    .contact a { font-weight: 600; text-decoration: none; background: #111; color: #fff; padding: 12px 24px; border-radius: 6px; transition: background 0.3s; }
+    .contact a:hover { background: #e50914; color: #fff; }
+
+    footer { text-align: center; padding: 40px 0; font-size: 0.9rem; color: #555; background: #111; }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.2rem; }
+      section { padding: 80px 6%; }
+      .btns a { display: block; margin: 10px auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>POINTMOX</h1>
+    <p>We craft intelligent, clean, and persuasive brands for law firms that demand clarity and trust.</p>
+    <div class="btns">
+      <a href="#services">View Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <section class="about">
+    <img src="b74f5db6-18f0-418f-96ba-896bae5a5d8f.png" alt="Mello profile" />
+    <h2>About</h2>
+    <p>POINTMOX merges logic and design. We build brands that speak before you do — clear, confident, and precise. Every project is crafted with legal professionalism and modern design psychology.</p>
+  </section>
+
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+    <p>We handle full brand creation and transformation — from website makeovers to complete identity systems. You also receive free mockups before any commitment.</p>
+  </section>
+
+  <section class="work">
+    <h2>Past Work</h2>
+    <div class="work-gallery">
+      <img src="066e1e00-c162-4c16-9506-c9503a6b8bdd.png" alt="Law Firm Website 1" />
+      <img src="6039dd9e-b2f4-4b2f-bdb9-07dbf21029d6.png" alt="Law Firm Website 2" />
+      <img src="d390307b-cf01-4cf0-920a-412040a4acf8 (1).png" alt="Law Firm Brand 3" />
+    </div>
+  </section>
+
+  <section class="turnaround">
+    <h2>Turnaround</h2>
+    <p>Projects are typically delivered within 3–7 days. Quick execution, deep precision, and structured collaboration — the POINTMOX standard.</p>
+    <img src="f90c12c2-b37e-4b37-9a5d-11a5d28143dc.png" alt="Turnaround process" />
+  </section>
+
+  <section class="contact">
+    <h2>Let’s Build Your Brand</h2>
+    <p>If your logo or website doesn’t represent your strength, let’s rebuild it. Send a message today — we respond within hours.</p>
+    <p><a href="mailto:pointmoxstudio@gmail.com">Get in Touch</a></p>
+  </section>
+
+  <footer>
+    © 2025 POINTMOX. All Rights Reserved.
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    const reveal = () => {
+      const trigger = window.innerHeight * 0.8;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < trigger) sec.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', reveal);
+    reveal();
+  </script>
+</body>
+</html>
